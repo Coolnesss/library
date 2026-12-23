@@ -14,6 +14,15 @@ ENV RAILS_ENV="production" \
     BUNDLE_WITHOUT="development:test"
 
 
+# poppler-utils: CreateCoversJob renders page 1 of the PDF with pdftoppm.
+# libvips42t64: the cover images in the book list. In the base stage because
+# ruby-vips loads it at boot, which precompiling the assets does too.
+RUN apt-get update -qq && \
+    apt-get install --no-install-recommends -y \
+      poppler-utils libvips42t64 libsqlite3-0 && \
+    rm -rf /var/lib/apt/lists/*
+
+
 # --- Build stage: gems and assets -------------------------------------------
 FROM base AS build
 
@@ -37,13 +46,6 @@ RUN SECRET_KEY_BASE_DUMMY=1 GMAIL_APP_USER=dummy GMAIL_APP_PASS=dummy \
 
 # --- Final image ------------------------------------------------------------
 FROM base
-
-# poppler-utils: CreateCoversJob renders page 1 of the PDF with pdftoppm.
-# libvips42t64: the cover thumbnails in the book list.
-RUN apt-get update -qq && \
-    apt-get install --no-install-recommends -y \
-      poppler-utils libvips42t64 libsqlite3-0 && \
-    rm -rf /var/lib/apt/lists/*
 
 COPY --from=build "${BUNDLE_PATH}" "${BUNDLE_PATH}"
 COPY --from=build /rails /rails
