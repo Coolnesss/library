@@ -10,6 +10,8 @@
             <div class="book-file">
               <%= tag.img class: "book-file-cover", alt: "", data: { cover_preview: true },
                           src: (url_for(@book.cover) if @book.cover.attached?), hidden: !@book.cover.attached? %>
+              <%# Only admins replace a file: BooksController#can_change_file?. %>
+              <% if can_change_file? %>
               <div class="book-file-pick">
                 <%= f.label :attachment, t('books.form.file'), class:"form-label" %>
                 <%# Files from before a failed save are uploaded already: send them back, so they need not be chosen again. %>
@@ -39,6 +41,7 @@
                 <%= f.hidden_field :pages, data: { book_pages: true } %>
                 <p class="form-input-hint book-autofill-note" data-autofill-note hidden><%= t('books.form.autofilled') %></p>
               </div>
+              <% end %>
             </div>
 
             <div class="divider"></div>

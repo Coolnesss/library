@@ -11,7 +11,7 @@ class ApplicationController < ActionController::Base
   around_action :switch_locale
 
   def current_user
-    @current_user ||= User.find(session[:user_id]) if session[:user_id]
+    @current_user ||= User.from_session(session)
   end
 
   def rtl?
@@ -45,6 +45,13 @@ class ApplicationController < ActionController::Base
   end
 
   private
+
+  # A new session, so one planted before the login is worth nothing after it.
+  def start_session(user)
+    reset_session
+    session[:user_id] = user.id
+    session[:login_token] = user.login_token
+  end
 
   # The signed-in user's choice, else this browser's, else Sindhi.
   def switch_locale(&action)

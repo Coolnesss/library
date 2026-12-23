@@ -127,6 +127,7 @@ en:
     wrong_password: "Wrong email or password."
     not_approved: "Your account hasn't been approved yet."
     sign_in_first: "Please sign in first."
+    too_many_attempts: "Too many attempts. Please try again later."
 
   users:
     register:
@@ -161,6 +162,7 @@ en:
       not_a_number: "must be a number"
       not_an_integer: "must be a whole number"
       too_long: "is too long"
+      too_short: "must be at least %{count} characters"
       invalid_isbn: "isn't a valid ISBN"
       not_a_document: "must be a PDF or Word file"
       not_an_image: "must be an image"

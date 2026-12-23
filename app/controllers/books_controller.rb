@@ -2,6 +2,7 @@ class BooksController < ApplicationController
   before_action :set_book, only: [:show, :edit, :update, :destroy]
   before_action :authorize
   before_action :authorize_admin, if: :admin_only_action?
+  helper_method :can_change_file?
 
   
   # GET /books
@@ -105,9 +106,21 @@ class BooksController < ApplicationController
       action_name == 'destroy' || (action_name == 'index' && request.format.csv?)
     end
 
+    # Replacing a file deletes the old one for good, so once a book has a file
+    # only admins may change it. Asks the database, because a failed save
+    # leaves the new file on @book.
+    def can_change_file?
+      return @can_change_file if defined?(@can_change_file)
+
+      @can_change_file = current_user.admin? || @book.nil? || @book.new_record? ||
+        !ActiveStorage::Attachment.exists?(record: @book, name: 'attachment')
+    end
+
     # Never trust parameters from the scary internet, only allow the white list through.
     def book_params
-      params.require(:book).permit(:name, :isbn, :name_eng, :author, :translator, :translator_sindhi, :author_sindhi, :language, :description_sindhi, :description_eng, :year, :publisher, :attachment, :cover, :pages, tag_names: [])
+      permitted = params.require(:book).permit(:name, :isbn, :name_eng, :author, :translator, :translator_sindhi, :author_sindhi, :language, :description_sindhi, :description_eng, :year, :publisher, :attachment, :cover, :pages, tag_names: [])
+      # The cover and the page count belong to the file.
+      can_change_file? ? permitted : permitted.except(:attachment, :cover, :pages)
     end
 
     # A failed save uploads nothing. Upload the new file anyway, so the form can

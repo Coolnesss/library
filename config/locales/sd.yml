@@ -129,6 +129,7 @@ sd:
     wrong_password: "اي ميل يا پاسورڊ غلط آهي۔"
     not_approved: "توهان جو کاتو اڃا منظور نه ٿيو آهي۔"
     sign_in_first: "پهريان داخل ٿيو۔"
+    too_many_attempts: "تمام گهڻيون ڪوششون ٿيون۔ ٿوري دير کان پوءِ وري ڪوشش ڪريو۔"
 
   users:
     register:
@@ -162,6 +163,7 @@ sd:
       not_a_number: "انگ هجڻ گهرجي"
       not_an_integer: "پورو انگ هجڻ گهرجي"
       too_long: "تمام ڊگهو آهي"
+      too_short: "گهٽ ۾ گهٽ %{count} اکر هجڻ گهرجن"
       invalid_isbn: "ISBN صحيح ناهي"
       not_a_document: "PDF يا Word فائل هجڻ گهرجي"
       not_an_image: "تصوير هجڻ گهرجي"

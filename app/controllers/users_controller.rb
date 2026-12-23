@@ -40,6 +40,8 @@ class UsersController < ApplicationController
 
     respond_to do |format|
       if @user.update(user_params)
+        # A new password ends every login of this user except this one.
+        start_session @user if @user == current_user
         format.html { redirect_to root_path, notice: t('users.password_changed') }
         format.json { render :show, status: :ok }
       else

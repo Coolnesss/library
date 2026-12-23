@@ -201,6 +201,35 @@ class BooksTest < ActionDispatch::IntegrationTest
     assert_nil book.pages
   end
 
+  test "only admins replace a book's file, cover or page count" do
+    book = books(:english)
+    book.attachment.attach(uploaded('sample.pdf'))
+    book.cover.attach(uploaded_cover)
+    book.update_column(:pages, 99)
+    file, cover = book.attachment.blob, book.cover.blob
+    change = -> { { publisher: 'Someone', attachment: uploaded('sample.pdf').signed_id, cover: uploaded_cover.signed_id, pages: 1 } }
+
+    get edit_book_path(book)
+    assert_select 'input[type=file]', 0
+    patch book_path(book), params: { book: change.call }
+    assert_redirected_to book_path(book)
+    book = Book.find(book.id)
+    assert_equal ['Someone', file, cover, 99], [book.publisher, book.attachment.blob, book.cover.blob, book.pages]
+
+    # An empty value would remove the file.
+    patch book_path(book), params: { book: { attachment: '', cover: '' } }
+    book = Book.find(book.id)
+    assert_equal [file, cover], [book.attachment.blob, book.cover.blob]
+
+    sign_in users(:admin)
+    get edit_book_path(book)
+    assert_select 'input[type=file]', 1
+    patch book_path(book), params: { book: change.call }
+    book = Book.find(book.id)
+    assert_not_equal file, book.attachment.blob
+    assert_equal 1, book.pages
+  end
+
   test "tags are saved with a new book" do
     post books_path, params: { book: book_params.merge(tag_names: ['', 'Poetry', 'Folk tales']) }
     assert_equal ['Folk tales', 'Poetry'], Book.last.categories.pluck(:name).sort

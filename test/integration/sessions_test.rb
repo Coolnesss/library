@@ -43,4 +43,33 @@ class SessionsTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select 'form[action=?] input[name=_method][value=delete]', logout_path
   end
+
+  test "one address gets 10 login attempts, then even the right password waits" do
+    10.times { |i| post login_path, params: { email: "guess#{i}@example.com", password: 'wrong' } }
+    sign_in users(:reader)
+    assert_redirected_to login_path
+    assert_equal I18n.t('sessions.too_many_attempts', locale: :sd), flash[:alert]
+    get books_path
+    assert_redirected_to login_path
+
+    travel 4.minutes
+    sign_in users(:reader)
+    assert_redirected_to root_path
+  end
+
+  test "one account gets 20 login attempts, whatever addresses they come from" do
+    20.times do |i|
+      post login_path, params: { email: users(:reader).email, password: 'wrong' }, headers: { 'REMOTE_ADDR' => "203.0.113.#{i}" }
+    end
+    sign_in users(:reader)
+    assert_equal I18n.t('sessions.too_many_attempts', locale: :sd), flash[:alert]
+
+    sign_in users(:admin)
+    assert_redirected_to root_path
+  end
+
+  test "a login without an email is refused, not an error" do
+    post login_path
+    assert_redirected_to login_path
+  end
 end

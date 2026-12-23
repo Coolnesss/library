@@ -9,6 +9,8 @@ end
 class ActionDispatch::IntegrationTest
   include ActiveJob::TestHelper
 
+  setup { ActionController::Base.cache_store.clear }
+
   # Every fixture user's password.
   PASSWORD = 'password'.freeze
 
