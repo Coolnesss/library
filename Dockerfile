@@ -1,7 +1,7 @@
 # Production image. Build it with Kamal, not by hand:
 #   kamal deploy
-ARG RUBY_VERSION=3.4.11
-FROM ruby:$RUBY_VERSION-slim-bookworm AS base
+ARG RUBY_VERSION=3.4.13
+FROM ruby:$RUBY_VERSION-slim-trixie AS base
 
 WORKDIR /rails
 
@@ -39,10 +39,10 @@ RUN SECRET_KEY_BASE_DUMMY=1 GMAIL_APP_USER=dummy GMAIL_APP_PASS=dummy \
 FROM base
 
 # poppler-utils: CreateCoversJob renders page 1 of the PDF with pdftoppm.
-# libvips42: the cover thumbnails in the book list.
+# libvips42t64: the cover thumbnails in the book list.
 RUN apt-get update -qq && \
     apt-get install --no-install-recommends -y \
-      poppler-utils libvips42 libsqlite3-0 && \
+      poppler-utils libvips42t64 libsqlite3-0 && \
     rm -rf /var/lib/apt/lists/*
 
 COPY --from=build "${BUNDLE_PATH}" "${BUNDLE_PATH}"
