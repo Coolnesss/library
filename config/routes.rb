@@ -21,6 +21,7 @@ Rails.application.routes.draw do
   post '/confirm_user' => 'users#confirm', as: 'confirm'
   get '/about' => 'welcome#about', as: 'about'
   patch '/locale' => 'locales#update', as: 'locale'
+  patch '/book_view' => 'book_views#update', as: 'book_view'
   resources :users
 
   # The priority is based upon order of creation: first created -> highest priority.

@@ -12,13 +12,19 @@
     <%= sort_link(@search, t('books.search.title'), %w[title name]) %>
     <%= sort_link(@search, t('books.search.author'), %w[author author_sindhi]) %>
     <%= sort_link(@search, t('books.search.year'), %w[year]) %>
+    <div class="book-view">
+      <%= book_view_button :list, 'list' %>
+      <%= book_view_button :cards, 'th-large' %>
+    </div>
   </nav>
 
-  <ol class="book-list">
+  <ol class="book-list <%= 'book-cards' if cards_view? %>">
     <% @books.each do |book| %>
       <li class="book-row">
-        <%= link_to book, class: "book-thumb", tabindex: -1, 'aria-hidden': true do %>
-          <img src="<%= cover_thumb_url(book) %>" alt="" loading="lazy">
+        <% if cards_view? %>
+          <%= link_to book, class: "book-thumb", tabindex: -1, 'aria-hidden': true do %>
+            <img src="<%= card_cover_url(book) %>" alt="" loading="lazy">
+          <% end %>
         <% end %>
 
         <div class="book-text">

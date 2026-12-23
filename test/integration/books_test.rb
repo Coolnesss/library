@@ -68,6 +68,35 @@ class BooksTest < ActionDispatch::IntegrationTest
     assert_select "input[type=hidden][name=sort][value=year]"
   end
 
+  test "the index shows cards until the reader picks the list, and keeps the search" do
+    get books_path
+    assert_select '.book-cards .book-row', 2
+    assert_select '.book-view button[aria-pressed=true][aria-label=?]', I18n.t('books.view.cards', locale: :sd)
+
+    patch book_view_path, params: { view: 'list' }, headers: { 'HTTP_REFERER' => books_url(q: 'Shani') }
+    assert_redirected_to books_url(q: 'Shani')
+    get books_path
+    assert_select '.book-list .book-row', 2
+    assert_select '.book-cards', 0
+    assert_select '.book-view button[aria-pressed=true][aria-label=?]', I18n.t('books.view.list', locale: :sd)
+
+    patch book_view_path, params: { view: 'cards' }
+    assert_redirected_to books_url
+    get books_path
+    assert_select '.book-cards'
+  end
+
+  test "only the cards show covers" do
+    books(:sindhi).cover.attach(uploaded_cover)
+    get books_path
+    assert_select '.book-cards img', 2
+    assert_select '.book-cards img[src="/missing.png"]', 1
+
+    patch book_view_path, params: { view: 'list' }
+    get books_path
+    assert_select '.book-list img', 0
+  end
+
   test "old search links do not break the index" do
     get books_path, params: { q: { author_eq: 'Shah Abdul Latif' } }
     assert_response :success

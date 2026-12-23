@@ -4,10 +4,24 @@ module BooksHelper
     book.cover.attached? ? book.cover.url : '/missing.png'
   end
 
-  # Goes through Rails, which makes the thumbnail if it is not there yet and
-  # redirects to it.
-  def cover_thumb_url(book)
-    book.cover.attached? ? url_for(book.cover.variant(:thumb)) : '/missing.png'
+  # The smaller cover for the cards. Goes through Rails, which makes it if it
+  # is not there yet and redirects to it.
+  def card_cover_url(book)
+    book.cover.attached? ? url_for(book.cover.variant(:card)) : '/missing.png'
+  end
+
+  # The reader's choice in the switch above the list (BookViewsController);
+  # cards until they choose.
+  def cards_view?
+    cookies[:book_view] != 'list'
+  end
+
+  # One button of that switch; the current view's is marked as pressed.
+  def book_view_button(view, icon)
+    current = cards_view? == (view == :cards)
+    label = t("books.view.#{view}")
+    button_to fa_icon(icon), book_view_path, method: :patch, params: { view: view },
+              class: ['btn btn-sm', ('active' if current)], title: label, 'aria-label': label, 'aria-pressed': current
   end
 
   # Each bilingual field as [Sindhi column, English column].

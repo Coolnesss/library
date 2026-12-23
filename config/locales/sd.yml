@@ -59,6 +59,9 @@ sd:
     unknown_year: "نامعلوم"
     new_book: "نئون ڪتاب"
     newest: "نوان"
+    view:
+      list: "فهرست"
+      cards: "ڪارڊ"
     created: "ڪتاب شامل ٿي ويو۔"
     updated: "ڪتاب ۾ تبديلي ٿي وئي۔"
     destroyed: "ڪتاب ختم ٿي ويو۔"

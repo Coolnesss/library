@@ -57,6 +57,9 @@ en:
     unknown_year: "Unknown"
     new_book: "New book"
     newest: "Newest"
+    view:
+      list: "List"
+      cards: "Cards"
     created: "Book added."
     updated: "Book updated."
     destroyed: "Book deleted."

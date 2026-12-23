@@ -67,38 +67,29 @@ h1 {
   font-weight: 700;
 }
 
-/* The book list: a thumbnail, then the titles, authors, year and tags. */
+/* The book list: titles, authors, year and tags. The cards add the cover. */
 .book-list {
   list-style: none;
   margin: 0;
 }
 
 .book-row {
-  display: flex;
-  gap: .8rem;
-  align-items: flex-start;
   padding: .6rem 0;
   margin: 0;
   border-bottom: 1px solid #f1f1fc;
 }
 
-.book-thumb {
-  flex: 0 0 4rem;
-}
-
-.book-thumb img {
-  display: block;
-  width: 4rem;
-  height: auto;
-  max-height: 6rem;
-  object-fit: contain;
-  border: 1px solid #e7e9ed;
-  background: #f7f8f9;
-}
-
 .book-text {
-  flex: 1;
-  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* A name in the other script wraps on the page's side, not the far one. */
+.book-text [dir] {
+  text-align: left;
+}
+
+[dir=rtl] .book-text [dir] {
+  text-align: right;
 }
 
 .book-title {
@@ -121,14 +112,6 @@ h1 {
   flex-wrap: wrap;
   gap: .1rem .8rem;
   margin: .2rem 0;
-}
-
-/* Spectre's .sindhi aligns right as a block; inline here. */
-.book-meta .sindhi,
-.book-meta .not-sindhi-arabic,
-.book-alt-title .sindhi,
-.book-alt-title .not-sindhi-arabic {
-  text-align: start;
 }
 
 .book-year {
@@ -175,12 +158,49 @@ h1 {
   }
 }
 
-@media (max-width: 600px) {
-  .book-thumb {
-    flex-basis: 3rem;
+/* The list/cards switch, at the end of the sort options. */
+.book-view {
+  display: flex;
+  gap: .2rem;
+  margin-inline-start: auto;
+}
+
+.book-view .fa-icon {
+  margin: 0;
+}
+
+/* The same list as cards: the cover on top, the text under it. */
+.book-cards {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.2rem .8rem;
+  padding: .8rem 0;
+}
+
+.book-cards .book-row {
+  padding: 0;
+  border-bottom: 0;
+}
+
+.book-cards .book-thumb img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: contain;
+  border: 1px solid #e7e9ed;
+  background: #f7f8f9;
+  margin-bottom: .4rem;
+}
+
+@media (max-width: 840px) {
+  .book-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .book-thumb img {
-    width: 3rem;
+}
+
+@media (max-width: 600px) {
+  .book-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

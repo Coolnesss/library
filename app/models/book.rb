@@ -7,10 +7,10 @@ class Book < ApplicationRecord
   has_many :categories, through: :book_categories
 
   has_one_attached :attachment
-  # The thumbnail is made when a cover is attached; covers attached before
+  # The cards' cover is made when a cover is attached; covers attached before
   # then get theirs on first view.
   has_one_attached :cover do |cover|
-    cover.variant :thumb, resize_to_limit: [160, 240], preprocessed: true
+    cover.variant :card, resize_to_limit: [400, 600], preprocessed: true
   end
 
   DOCUMENT_TYPES = %w[
